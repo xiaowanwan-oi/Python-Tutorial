@@ -1,0 +1,1289 @@
+{
+  "programs": [
+    {
+      "id": "P01",
+      "title": "实训成绩统计",
+      "tags": [
+        "输入输出",
+        "循环",
+        "条件判断"
+      ],
+      "duration": 40,
+      "difficulty": "基础综合",
+      "description": "实训结束后，老师需要统计一组学生成绩。读取 n 个整数成绩，计算总分、平均分、及格人数（成绩 ≥60）和最高分。\n请补全代码中 TODO 标记的关键部分。可修改其他代码，只要符合输入输出要求；不强制使用列表或特定写法。",
+      "input_desc": "第一行是人数 n（1～30）；随后 n 行，每行一个 0～100 的整数成绩。",
+      "output_desc": "共四行，依次输出总分、平均分（保留 1 位小数）、及格人数、最高分。",
+      "samples": [
+        {
+          "input": "4\n80\n90\n100\n70",
+          "output": "340\n85.0\n4\n100\n"
+        },
+        {
+          "input": "3\n60\n60\n60",
+          "output": "180\n60.0\n3\n60\n"
+        }
+      ],
+      "starter": "n = int(input())\ntotal = 0\npassed = 0\nhighest = 0\nfor i in range(n):\n    score = int(input())\n    total += score\n    # TODO 1：如果成绩及格，及格人数加 1\n    pass\n    if score > highest:\n        highest = score\nprint(total)\n# TODO 2：输出平均分，保留 1 位小数\nprint(0.0)\nprint(passed)\nprint(highest)\n",
+      "hint": "可用变量累计总分、人数和最大值；注意 60 分计入及格。",
+      "tests": [
+        {
+          "input": "4\n80\n90\n100\n70",
+          "output": "340\n85.0\n4\n100\n",
+          "label": "普通成绩",
+          "weight": 10
+        },
+        {
+          "input": "3\n60\n60\n60",
+          "output": "180\n60.0\n3\n60\n",
+          "label": "全部恰好及格",
+          "weight": 10
+        },
+        {
+          "input": "1\n0",
+          "output": "0\n0.0\n0\n0\n",
+          "label": "单人零分",
+          "weight": 15
+        },
+        {
+          "input": "1\n100",
+          "output": "100\n100.0\n1\n100\n",
+          "label": "单人满分",
+          "weight": 15
+        },
+        {
+          "input": "4\n59\n60\n89\n90",
+          "output": "298\n74.5\n3\n90\n",
+          "label": "及格边界",
+          "weight": 10
+        },
+        {
+          "input": "3\n0\n0\n0",
+          "output": "0\n0.0\n0\n0\n",
+          "label": "全部零分",
+          "weight": 15
+        },
+        {
+          "input": "5\n100\n0\n60\n40\n80",
+          "output": "280\n56.0\n3\n100\n",
+          "label": "混合成绩",
+          "weight": 10
+        },
+        {
+          "input": "6\n75\n75\n75\n75\n75\n75",
+          "output": "450\n75.0\n6\n75\n",
+          "label": "多次相同成绩",
+          "weight": 15
+        }
+      ],
+      "solution": "n=int(input())\na=[int(input()) for _ in range(n)]\nprint(sum(a))\nprint(f\"{sum(a)/n:.1f}\")\nprint(sum(x>=60 for x in a))\nprint(max(a))"
+    },
+    {
+      "id": "P02",
+      "title": "车间产量小助手",
+      "tags": [
+        "循环",
+        "累加",
+        "条件判断"
+      ],
+      "duration": 40,
+      "difficulty": "基础综合",
+      "description": "一条生产线每天的目标产量为 40 件。输入若干天的产量，统计总产量、平均日产量、达标天数（≥40）及最高日产量。\n请补全代码中 TODO 标记的关键部分。可修改其他代码，只要符合输入输出要求；不强制使用列表或特定写法。",
+      "input_desc": "第一行是天数 n（1～30）；随后 n 行为每天产量（0～1000 的整数）。",
+      "output_desc": "共四行：总产量、平均产量（1 位小数）、达标天数、最高日产量。",
+      "samples": [
+        {
+          "input": "4\n20\n30\n25\n50",
+          "output": "125\n31.2\n1\n50\n"
+        },
+        {
+          "input": "2\n40\n40",
+          "output": "80\n40.0\n2\n40\n"
+        }
+      ],
+      "starter": "n = int(input())\ntotal = 0\nqualified = 0\nhighest = 0\nfor i in range(n):\n    value = int(input())\n    total += value\n    # TODO 1：统计日产量达标的天数\n    pass\n    if value > highest:\n        highest = value\nprint(total)\n# TODO 2：输出平均产量，保留 1 位小数\nprint(0.0)\nprint(qualified)\nprint(highest)\n",
+      "hint": "达标包含 40；第一天的产量可作为最大值的初始值。",
+      "tests": [
+        {
+          "input": "4\n20\n30\n25\n50",
+          "output": "125\n31.2\n1\n50\n",
+          "label": "普通产量",
+          "weight": 10
+        },
+        {
+          "input": "2\n40\n40",
+          "output": "80\n40.0\n2\n40\n",
+          "label": "全部恰好达标",
+          "weight": 10
+        },
+        {
+          "input": "1\n0",
+          "output": "0\n0.0\n0\n0\n",
+          "label": "单日停产",
+          "weight": 15
+        },
+        {
+          "input": "1\n100",
+          "output": "100\n100.0\n1\n100\n",
+          "label": "单日高产",
+          "weight": 15
+        },
+        {
+          "input": "3\n39\n40\n41",
+          "output": "120\n40.0\n2\n41\n",
+          "label": "目标上下边界",
+          "weight": 10
+        },
+        {
+          "input": "3\n0\n0\n0",
+          "output": "0\n0.0\n0\n0\n",
+          "label": "全程停产",
+          "weight": 15
+        },
+        {
+          "input": "5\n10\n20\n30\n40\n50",
+          "output": "150\n30.0\n2\n50\n",
+          "label": "逐日产量变化",
+          "weight": 10
+        },
+        {
+          "input": "8\n1\n2\n3\n4\n5\n6\n7\n8",
+          "output": "36\n4.5\n0\n8\n",
+          "label": "较多天数",
+          "weight": 15
+        }
+      ],
+      "solution": "n=int(input())\na=[int(input()) for _ in range(n)]\nprint(sum(a))\nprint(f\"{sum(a)/n:.1f}\")\nprint(sum(x>=40 for x in a))\nprint(max(a))"
+    },
+    {
+      "id": "P03",
+      "title": "设备温度巡检",
+      "tags": [
+        "循环",
+        "分支",
+        "最大值"
+      ],
+      "duration": 40,
+      "difficulty": "基础综合",
+      "description": "设备温度达到 80℃ 时需要报警。统计 n 次温度的最高值、最低值、平均值和报警次数。\n请补全代码中 TODO 标记的关键部分。可修改其他代码，只要符合输入输出要求；不强制使用列表或特定写法。",
+      "input_desc": "第一行是 n（1～30）；随后 n 行为整数温度（0～120）。",
+      "output_desc": "共四行：最高温度、最低温度、平均温度（1 位小数）、报警次数。",
+      "samples": [
+        {
+          "input": "4\n20\n30\n80\n90",
+          "output": "90\n20\n55.0\n2\n"
+        },
+        {
+          "input": "2\n80\n79",
+          "output": "80\n79\n79.5\n1\n"
+        }
+      ],
+      "starter": "n = int(input())\ntotal = 0\nhighest = 0\nlowest = 120\nalarms = 0\nfor i in range(n):\n    value = int(input())\n    total += value\n    highest = max(highest, value)\n    lowest = min(lowest, value)\n    # TODO 1：统计报警次数\n    pass\nprint(highest)\nprint(lowest)\n# TODO 2：输出平均温度，保留 1 位小数\nprint(0.0)\nprint(alarms)\n",
+      "hint": "报警条件是大于等于 80，平均值用 .1f 输出。",
+      "tests": [
+        {
+          "input": "4\n20\n30\n80\n90",
+          "output": "90\n20\n55.0\n2\n",
+          "label": "正常与报警混合",
+          "weight": 10
+        },
+        {
+          "input": "2\n80\n79",
+          "output": "80\n79\n79.5\n1\n",
+          "label": "报警边界",
+          "weight": 10
+        },
+        {
+          "input": "1\n0",
+          "output": "0\n0\n0.0\n0\n",
+          "label": "单次最低温",
+          "weight": 15
+        },
+        {
+          "input": "1\n120",
+          "output": "120\n120\n120.0\n1\n",
+          "label": "单次最高温",
+          "weight": 15
+        },
+        {
+          "input": "3\n79\n80\n81",
+          "output": "81\n79\n80.0\n2\n",
+          "label": "边界两侧",
+          "weight": 10
+        },
+        {
+          "input": "3\n25\n25\n25",
+          "output": "25\n25\n25.0\n0\n",
+          "label": "温度不变",
+          "weight": 15
+        },
+        {
+          "input": "5\n0\n80\n120\n40\n60",
+          "output": "120\n0\n60.0\n2\n",
+          "label": "极值混合",
+          "weight": 10
+        },
+        {
+          "input": "6\n50\n51\n52\n53\n54\n55",
+          "output": "55\n50\n52.5\n0\n",
+          "label": "连续正常温度",
+          "weight": 15
+        }
+      ],
+      "solution": "n=int(input())\na=[int(input()) for _ in range(n)]\nprint(max(a))\nprint(min(a))\nprint(f\"{sum(a)/n:.1f}\")\nprint(sum(x>=80 for x in a))"
+    },
+    {
+      "id": "P04",
+      "title": "零件尺寸质检",
+      "tags": [
+        "区间判断",
+        "循环",
+        "百分比"
+      ],
+      "duration": 40,
+      "difficulty": "基础综合",
+      "description": "零件尺寸在 9～11 毫米（含端点）时合格。请统计合格数、不合格数、合格率和最大尺寸。\n请补全代码中 TODO 标记的关键部分。可修改其他代码，只要符合输入输出要求；不强制使用列表或特定写法。",
+      "input_desc": "第一行是 n（1～30）；随后 n 行为整数尺寸（0～20）。",
+      "output_desc": "共四行：合格数、不合格数、合格率数值（1 位小数，不加 %）、最大尺寸。",
+      "samples": [
+        {
+          "input": "4\n10\n11\n9\n12",
+          "output": "3\n1\n75.0\n12\n"
+        },
+        {
+          "input": "2\n9\n11",
+          "output": "2\n0\n100.0\n11\n"
+        }
+      ],
+      "starter": "n = int(input())\nqualified = 0\nhighest = 0\nfor i in range(n):\n    value = int(input())\n    highest = max(highest, value)\n    # TODO 1：判断尺寸是否合格，并统计合格数\n    pass\nprint(qualified)\nprint(n - qualified)\n# TODO 2：输出合格率数值，保留 1 位小数\nprint(0.0)\nprint(highest)\n",
+      "hint": "用 9 <= x <= 11 判断合格；合格率要乘 100。",
+      "tests": [
+        {
+          "input": "4\n10\n11\n9\n12",
+          "output": "3\n1\n75.0\n12\n",
+          "label": "合格与超差混合",
+          "weight": 10
+        },
+        {
+          "input": "2\n9\n11",
+          "output": "2\n0\n100.0\n11\n",
+          "label": "两个合格端点",
+          "weight": 10
+        },
+        {
+          "input": "1\n10",
+          "output": "1\n0\n100.0\n10\n",
+          "label": "单件合格",
+          "weight": 15
+        },
+        {
+          "input": "1\n0",
+          "output": "0\n1\n0.0\n0\n",
+          "label": "单件不合格",
+          "weight": 15
+        },
+        {
+          "input": "4\n8\n9\n11\n12",
+          "output": "2\n2\n50.0\n12\n",
+          "label": "区间内外边界",
+          "weight": 10
+        },
+        {
+          "input": "3\n10\n10\n10",
+          "output": "3\n0\n100.0\n10\n",
+          "label": "全部合格",
+          "weight": 15
+        },
+        {
+          "input": "5\n20\n0\n10\n9\n11",
+          "output": "3\n2\n60.0\n20\n",
+          "label": "大小尺寸混合",
+          "weight": 10
+        },
+        {
+          "input": "6\n8\n8\n8\n8\n8\n8",
+          "output": "0\n6\n0.0\n8\n",
+          "label": "全部不合格",
+          "weight": 15
+        }
+      ],
+      "solution": "n=int(input())\na=[int(input()) for _ in range(n)]\nk=sum(9<=x<=11 for x in a)\nprint(k)\nprint(n-k)\nprint(f\"{k/n*100:.1f}\")\nprint(max(a))"
+    },
+    {
+      "id": "P05",
+      "title": "机床工时核算",
+      "tags": [
+        "循环",
+        "分支",
+        "数值运算"
+      ],
+      "duration": 40,
+      "difficulty": "基础综合",
+      "description": "统计机床每天的运行工时。运行超过 10 小时算超时；超时工时只累计超过 10 的部分。求总工时、平均工时、超时天数和超时工时。\n请补全代码中 TODO 标记的关键部分。可修改其他代码，只要符合输入输出要求；不强制使用列表或特定写法。",
+      "input_desc": "第一行是 n（1～30）；随后 n 行是整数工时（0～24）。",
+      "output_desc": "共四行：总工时、平均工时（1 位小数）、超时天数、超时工时之和。",
+      "samples": [
+        {
+          "input": "4\n8\n10\n12\n6",
+          "output": "36\n9.0\n1\n2\n"
+        },
+        {
+          "input": "2\n10\n10",
+          "output": "20\n10.0\n0\n0\n"
+        }
+      ],
+      "starter": "n = int(input())\ntotal = 0\novertime_days = 0\novertime_hours = 0\nfor i in range(n):\n    hours = int(input())\n    total += hours\n    # TODO 1：统计超时天数和超出的工时\n    pass\nprint(total)\n# TODO 2：输出平均工时，保留 1 位小数\nprint(0.0)\nprint(overtime_days)\nprint(overtime_hours)\n",
+      "hint": "恰好 10 小时不算超时，超过部分才计入超时工时。",
+      "tests": [
+        {
+          "input": "4\n8\n10\n12\n6",
+          "output": "36\n9.0\n1\n2\n",
+          "label": "普通工时",
+          "weight": 10
+        },
+        {
+          "input": "2\n10\n10",
+          "output": "20\n10.0\n0\n0\n",
+          "label": "刚好 10 小时",
+          "weight": 10
+        },
+        {
+          "input": "1\n0",
+          "output": "0\n0.0\n0\n0\n",
+          "label": "单日停机",
+          "weight": 15
+        },
+        {
+          "input": "1\n24",
+          "output": "24\n24.0\n1\n14\n",
+          "label": "单日连续运行",
+          "weight": 15
+        },
+        {
+          "input": "3\n9\n10\n11",
+          "output": "30\n10.0\n1\n1\n",
+          "label": "超时边界",
+          "weight": 10
+        },
+        {
+          "input": "3\n0\n0\n0",
+          "output": "0\n0.0\n0\n0\n",
+          "label": "全部停机",
+          "weight": 15
+        },
+        {
+          "input": "5\n1\n5\n10\n15\n20",
+          "output": "51\n10.2\n2\n15\n",
+          "label": "多天超时",
+          "weight": 10
+        },
+        {
+          "input": "6\n2\n4\n6\n8\n10\n12",
+          "output": "42\n7.0\n1\n2\n",
+          "label": "多种工时",
+          "weight": 15
+        }
+      ],
+      "solution": "n=int(input())\na=[int(input()) for _ in range(n)]\nprint(sum(a))\nprint(f\"{sum(a)/n:.1f}\")\nprint(sum(x>10 for x in a))\nprint(sum(max(x-10,0) for x in a))"
+    },
+    {
+      "id": "P06",
+      "title": "车间用电统计",
+      "tags": [
+        "循环",
+        "条件判断",
+        "格式输出"
+      ],
+      "duration": 40,
+      "difficulty": "基础综合",
+      "description": "每天用电量超过 50 度时记为高耗能日。统计总用电量、平均用电量、高耗能天数和总电费。每度电 0.8 元，不采用阶梯电价。\n请补全代码中 TODO 标记的关键部分。可修改其他代码，只要符合输入输出要求；不强制使用列表或特定写法。",
+      "input_desc": "第一行 n（1～30）；随后 n 行为整数用电量（0～1000）。",
+      "output_desc": "共四行：总用电量、平均用电量（1 位小数）、高耗能天数、总电费（2 位小数）。",
+      "samples": [
+        {
+          "input": "4\n20\n50\n60\n30",
+          "output": "160\n40.0\n1\n128.00\n"
+        },
+        {
+          "input": "2\n50\n50",
+          "output": "100\n50.0\n0\n80.00\n"
+        }
+      ],
+      "starter": "n = int(input())\ntotal = 0\nhigh_days = 0\nfor i in range(n):\n    value = int(input())\n    total += value\n    # TODO 1：统计高耗能天数\n    pass\nprint(total)\n# TODO 2：输出平均用电量，保留 1 位小数\nprint(0.0)\nprint(high_days)\n# TODO 3：输出总电费，保留 2 位小数\nprint(0.00)\n",
+      "hint": "高耗能用 >50；电费要输出两位小数。",
+      "tests": [
+        {
+          "input": "4\n20\n50\n60\n30",
+          "output": "160\n40.0\n1\n128.00\n",
+          "label": "普通用电",
+          "weight": 10
+        },
+        {
+          "input": "2\n50\n50",
+          "output": "100\n50.0\n0\n80.00\n",
+          "label": "恰好 50 度",
+          "weight": 10
+        },
+        {
+          "input": "1\n0",
+          "output": "0\n0.0\n0\n0.00\n",
+          "label": "单日零用电",
+          "weight": 15
+        },
+        {
+          "input": "1\n100",
+          "output": "100\n100.0\n1\n80.00\n",
+          "label": "单日高用电",
+          "weight": 15
+        },
+        {
+          "input": "3\n49\n50\n51",
+          "output": "150\n50.0\n1\n120.00\n",
+          "label": "高耗能边界",
+          "weight": 10
+        },
+        {
+          "input": "3\n0\n0\n0",
+          "output": "0\n0.0\n0\n0.00\n",
+          "label": "全部零用电",
+          "weight": 15
+        },
+        {
+          "input": "5\n10\n100\n50\n40\n60",
+          "output": "260\n52.0\n2\n208.00\n",
+          "label": "混合用电",
+          "weight": 10
+        },
+        {
+          "input": "6\n1\n2\n3\n4\n5\n6",
+          "output": "21\n3.5\n0\n16.80\n",
+          "label": "小额电费",
+          "weight": 15
+        }
+      ],
+      "solution": "n=int(input())\na=[int(input()) for _ in range(n)]\nprint(sum(a))\nprint(f\"{sum(a)/n:.1f}\")\nprint(sum(x>50 for x in a))\nprint(f\"{sum(a)*0.8:.2f}\")"
+    },
+    {
+      "id": "P07",
+      "title": "仓库库存流水",
+      "tags": [
+        "正负数",
+        "循环",
+        "累加"
+      ],
+      "duration": 40,
+      "difficulty": "基础综合",
+      "description": "仓库初始库存为 100 件。每笔流水正数表示入库，负数表示出库，0 表示无变化。统计入库总量、出库总量（正数表示）、最终库存和无变化笔数。保证过程中库存不会为负。\n请补全代码中 TODO 标记的关键部分。可修改其他代码，只要符合输入输出要求；不强制使用列表或特定写法。",
+      "input_desc": "第一行 n（1～30）；随后 n 行为 -100～100 的整数流水。",
+      "output_desc": "共四行：入库总量、出库总量、最终库存、零流水笔数。",
+      "samples": [
+        {
+          "input": "4\n5\n-2\n0\n8",
+          "output": "13\n2\n111\n1\n"
+        },
+        {
+          "input": "2\n-1\n1",
+          "output": "1\n1\n100\n0\n"
+        }
+      ],
+      "starter": "n = int(input())\nincoming = 0\noutgoing = 0\nstock = 100\nzero_count = 0\nfor i in range(n):\n    value = int(input())\n    stock += value\n    # TODO 1：分别统计入库和出库总量，出库用正数表示\n    pass\n    # TODO 2：统计零流水笔数\n    pass\nprint(incoming)\nprint(outgoing)\nprint(stock)\nprint(zero_count)\n",
+      "hint": "出库总量要求输出正数；最终库存包含初始的 100 件。",
+      "tests": [
+        {
+          "input": "4\n5\n-2\n0\n8",
+          "output": "13\n2\n111\n1\n",
+          "label": "混合流水",
+          "weight": 10
+        },
+        {
+          "input": "2\n-1\n1",
+          "output": "1\n1\n100\n0\n",
+          "label": "一入一出",
+          "weight": 10
+        },
+        {
+          "input": "1\n0",
+          "output": "0\n0\n100\n1\n",
+          "label": "单笔零流水",
+          "weight": 15
+        },
+        {
+          "input": "1\n-100",
+          "output": "0\n100\n0\n0\n",
+          "label": "刚好清空",
+          "weight": 15
+        },
+        {
+          "input": "3\n1\n-1\n0",
+          "output": "1\n1\n100\n1\n",
+          "label": "正负零边界",
+          "weight": 10
+        },
+        {
+          "input": "3\n10\n10\n10",
+          "output": "30\n0\n130\n0\n",
+          "label": "全部入库",
+          "weight": 15
+        },
+        {
+          "input": "3\n-5\n-10\n-15",
+          "output": "0\n30\n70\n0\n",
+          "label": "全部出库",
+          "weight": 10
+        },
+        {
+          "input": "6\n0\n1\n2\n3\n4\n5",
+          "output": "15\n0\n115\n1\n",
+          "label": "零与多笔入库",
+          "weight": 15
+        }
+      ],
+      "solution": "n=int(input())\na=[int(input()) for _ in range(n)]\nprint(sum(x for x in a if x>0))\nprint(-sum(x for x in a if x<0))\nprint(100+sum(a))\nprint(a.count(0))"
+    },
+    {
+      "id": "P08",
+      "title": "设备停机记录",
+      "tags": [
+        "循环",
+        "分支",
+        "平均数"
+      ],
+      "duration": 40,
+      "difficulty": "基础综合",
+      "description": "记录每天设备停机的分钟数。停机达到 20 分钟记为较长停机。统计总停机时间、最长停机时间、较长停机天数和平均停机时间。\n请补全代码中 TODO 标记的关键部分。可修改其他代码，只要符合输入输出要求；不强制使用列表或特定写法。",
+      "input_desc": "第一行 n（1～30）；随后 n 行为整数分钟数（0～480）。",
+      "output_desc": "共四行：总分钟数、最长分钟数、较长停机天数、平均分钟数（1 位小数）。",
+      "samples": [
+        {
+          "input": "4\n10\n20\n30\n40",
+          "output": "100\n40\n3\n25.0\n"
+        },
+        {
+          "input": "2\n20\n20",
+          "output": "40\n20\n2\n20.0\n"
+        }
+      ],
+      "starter": "n = int(input())\ntotal = 0\nlongest = 0\nlong_days = 0\nfor i in range(n):\n    value = int(input())\n    total += value\n    longest = max(longest, value)\n    # TODO 1：统计较长停机的天数\n    pass\nprint(total)\nprint(longest)\nprint(long_days)\n# TODO 2：输出平均分钟数，保留 1 位小数\nprint(0.0)\n",
+      "hint": "较长停机包含 20 分钟，注意输出顺序。",
+      "tests": [
+        {
+          "input": "4\n10\n20\n30\n40",
+          "output": "100\n40\n3\n25.0\n",
+          "label": "不同停机时长",
+          "weight": 10
+        },
+        {
+          "input": "2\n20\n20",
+          "output": "40\n20\n2\n20.0\n",
+          "label": "刚好 20 分钟",
+          "weight": 10
+        },
+        {
+          "input": "1\n0",
+          "output": "0\n0\n0\n0.0\n",
+          "label": "单日未停机",
+          "weight": 15
+        },
+        {
+          "input": "1\n100",
+          "output": "100\n100\n1\n100.0\n",
+          "label": "单日长时间停机",
+          "weight": 15
+        },
+        {
+          "input": "3\n19\n20\n21",
+          "output": "60\n21\n2\n20.0\n",
+          "label": "判断边界",
+          "weight": 10
+        },
+        {
+          "input": "3\n0\n0\n0",
+          "output": "0\n0\n0\n0.0\n",
+          "label": "全部无停机",
+          "weight": 15
+        },
+        {
+          "input": "5\n5\n15\n25\n35\n45",
+          "output": "125\n45\n3\n25.0\n",
+          "label": "混合停机",
+          "weight": 10
+        },
+        {
+          "input": "6\n1\n2\n3\n4\n5\n6",
+          "output": "21\n6\n0\n3.5\n",
+          "label": "多天短时停机",
+          "weight": 15
+        }
+      ],
+      "solution": "n=int(input())\na=[int(input()) for _ in range(n)]\nprint(sum(a))\nprint(max(a))\nprint(sum(x>=20 for x in a))\nprint(f\"{sum(a)/n:.1f}\")"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "R01",
+      "kind": "reading",
+      "prompt": "下面程序的输出是什么？",
+      "code": "s = 0\nfor i in range(1, 4):\n    s += i\nprint(s)",
+      "options": [
+        "3",
+        "6",
+        "10",
+        "4"
+      ],
+      "answer": "1",
+      "reason": "range(1, 4) 依次产生 1、2、3，累加结果为 6。"
+    },
+    {
+      "id": "R02",
+      "kind": "reading",
+      "prompt": "下面程序的输出是什么？",
+      "code": "x = 60\nif x >= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")",
+      "options": [
+        "及格",
+        "不及格",
+        "60",
+        "没有输出"
+      ],
+      "answer": "0",
+      "reason": "60 >= 60 成立，因此执行第一个分支。"
+    },
+    {
+      "id": "R03",
+      "kind": "reading",
+      "prompt": "下面程序的输出是什么？",
+      "code": "a = [3, 5, 7]\na.append(9)\nprint(len(a))",
+      "options": [
+        "3",
+        "4",
+        "9",
+        "24"
+      ],
+      "answer": "1",
+      "reason": "append 增加一个元素，列表长度由 3 变为 4。"
+    },
+    {
+      "id": "R04",
+      "kind": "reading",
+      "prompt": "下面程序的输出是什么？",
+      "code": "def double(x):\n    return x * 2\nprint(double(4) + 1)",
+      "options": [
+        "8",
+        "9",
+        "5",
+        "10"
+      ],
+      "answer": "1",
+      "reason": "函数返回 4×2=8，再加 1 得 9。"
+    },
+    {
+      "id": "R05",
+      "kind": "reading",
+      "prompt": "下面程序的输出是什么？",
+      "code": "count = 0\nfor x in [59, 60, 80]:\n    if x >= 60:\n        count += 1\nprint(count)",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": "1",
+      "reason": "60 和 80 满足条件，因此计数为 2。"
+    },
+    {
+      "id": "R06",
+      "kind": "reading",
+      "prompt": "下面程序的输出是什么？",
+      "code": "x = 1\nwhile x < 8:\n    x = x * 2\nprint(x)",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "7"
+      ],
+      "answer": "1",
+      "reason": "x 依次变为 2、4、8；8 < 8 不成立，循环结束。"
+    },
+    {
+      "id": "R07",
+      "kind": "reading",
+      "prompt": "下面程序的输出是什么？",
+      "code": "a = [10, 20, 30]\nprint(a[1] + a[-1])",
+      "options": [
+        "30",
+        "40",
+        "50",
+        "60"
+      ],
+      "answer": "2",
+      "reason": "a[1] 是 20，a[-1] 是末尾的 30，和为 50。"
+    },
+    {
+      "id": "R08",
+      "kind": "reading",
+      "prompt": "下面程序的输出是什么？",
+      "code": "total = 0\nfor x in [2, 3, 4]:\n    if x % 2 == 0:\n        total += x\nprint(total)",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "2"
+      ],
+      "answer": "1",
+      "reason": "只有 2 和 4 是偶数，累加结果为 6。"
+    },
+    {
+      "id": "C07",
+      "kind": "choice",
+      "prompt": "哪一项能依次产生 0、1、2？",
+      "code": "",
+      "options": [
+        "range(1, 3)",
+        "range(3)",
+        "range(0, 2)",
+        "range(3, 0)"
+      ],
+      "answer": "1",
+      "reason": "range(3) 从 0 开始，到 3 之前结束。"
+    },
+    {
+      "id": "C08",
+      "kind": "choice",
+      "prompt": "函数要把计算结果交还调用处，应使用？",
+      "code": "",
+      "options": [
+        "print",
+        "input",
+        "return",
+        "break"
+      ],
+      "answer": "2",
+      "reason": "return 返回函数结果；print 只负责显示。"
+    },
+    {
+      "id": "C09",
+      "kind": "choice",
+      "prompt": "判断整数 n 是否为偶数，应使用？",
+      "code": "",
+      "options": [
+        "n / 2 == 0",
+        "n % 2 == 0",
+        "n // 2 == 0",
+        "n + 2 == 0"
+      ],
+      "answer": "1",
+      "reason": "偶数除以 2 的余数是 0，% 是取余运算符。"
+    },
+    {
+      "id": "C10",
+      "kind": "choice",
+      "prompt": "a=[8, 6, 4]，a[-1] 的值是？",
+      "code": "",
+      "options": [
+        "8",
+        "6",
+        "4",
+        "-1"
+      ],
+      "answer": "2",
+      "reason": "下标 -1 指向列表最后一个元素。"
+    },
+    {
+      "id": "C11",
+      "kind": "choice",
+      "prompt": "将数值输出为保留两位小数，应该选择？",
+      "code": "",
+      "options": [
+        "print(f\"{x:.2f}\")",
+        "print(x, 2)",
+        "print(int(x))",
+        "print(len(x))"
+      ],
+      "answer": "0",
+      "reason": ".2f 表示固定保留两位小数。"
+    },
+    {
+      "id": "C12",
+      "kind": "choice",
+      "prompt": "向列表末尾添加一个元素的方法是？",
+      "code": "",
+      "options": [
+        "append",
+        "split",
+        "strip",
+        "keys"
+      ],
+      "answer": "0",
+      "reason": "列表的 append() 方法追加一个元素。"
+    },
+    {
+      "id": "C13",
+      "kind": "choice",
+      "prompt": "判断温度 t 同时满足大于 20 且小于 30，可以使用？",
+      "code": "",
+      "options": [
+        "t > 20 or t < 30",
+        "t > 20 and t < 30",
+        "t = 20 and 30",
+        "t > 30 and t < 20"
+      ],
+      "answer": "1",
+      "reason": "and 要求两个条件同时成立。"
+    },
+    {
+      "id": "C14",
+      "kind": "choice",
+      "prompt": "判断 3 是否在列表 a 中，应使用？",
+      "code": "",
+      "options": [
+        "3 in a",
+        "a = 3",
+        "3 and a",
+        "a + 3"
+      ],
+      "answer": "0",
+      "reason": "in 是成员判断运算符。"
+    },
+    {
+      "id": "C15",
+      "kind": "choice",
+      "prompt": "捕获并处理可能发生的异常，主要使用？",
+      "code": "",
+      "options": [
+        "for / in",
+        "if / elif",
+        "try / except",
+        "def / return"
+      ],
+      "answer": "2",
+      "reason": "try 包含可能抛出异常的语句，except 处理异常。"
+    },
+    {
+      "id": "C01",
+      "kind": "choice",
+      "prompt": "input() 返回的数据类型是？",
+      "code": "",
+      "options": [
+        "整数 int",
+        "浮点数 float",
+        "字符串 str",
+        "列表 list"
+      ],
+      "answer": "2",
+      "reason": "input() 总是返回字符串，需要时用 int() 或 float() 转换。"
+    },
+    {
+      "id": "C02",
+      "kind": "choice",
+      "prompt": "判断 a 与 b 是否相等，应使用哪个符号？",
+      "code": "",
+      "options": [
+        "=",
+        "==",
+        "!=",
+        ">="
+      ],
+      "answer": "1",
+      "reason": "= 用于赋值，== 用于相等判断。"
+    },
+    {
+      "id": "C03",
+      "kind": "choice",
+      "prompt": "哪一项能将字符串 \"12\" 转换为整数？",
+      "code": "",
+      "options": [
+        "str(\"12\")",
+        "int(\"12\")",
+        "len(\"12\")",
+        "input(\"12\")"
+      ],
+      "answer": "1",
+      "reason": "int() 将合法的整数字符串转换为整数。"
+    },
+    {
+      "id": "C04",
+      "kind": "choice",
+      "prompt": "循环中结束整个当前循环应使用？",
+      "code": "",
+      "options": [
+        "continue",
+        "pass",
+        "break",
+        "print"
+      ],
+      "answer": "2",
+      "reason": "break 结束当前循环；continue 跳过本次循环剩余部分。"
+    },
+    {
+      "id": "C05",
+      "kind": "choice",
+      "prompt": "Python 用什么表示代码块的层次？",
+      "code": "",
+      "options": [
+        "花括号",
+        "分号",
+        "缩进",
+        "圆括号"
+      ],
+      "answer": "2",
+      "reason": "Python 通过缩进组织分支、循环和函数等代码块。"
+    },
+    {
+      "id": "C06",
+      "kind": "choice",
+      "prompt": "变量 a=7、b=2，a // b 的值为？",
+      "code": "",
+      "options": [
+        "3",
+        "3.5",
+        "1",
+        "14"
+      ],
+      "answer": "0",
+      "reason": "// 是整除运算，7 // 2 等于 3。"
+    },
+    {
+      "id": "J07",
+      "kind": "judgment",
+      "prompt": "表达式 \"3\" + \"4\" 的结果是字符串 \"34\"。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "0",
+      "reason": "两个字符串使用 + 会拼接，得到字符串 \"34\"。"
+    },
+    {
+      "id": "J08",
+      "kind": "judgment",
+      "prompt": "int(\"3.5\") 的结果是整数 3。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "1",
+      "reason": "\"3.5\" 不是合法的整数字符串，int(\"3.5\") 会产生 ValueError。"
+    },
+    {
+      "id": "J09",
+      "kind": "judgment",
+      "prompt": "for 循环可以依次访问列表中的元素。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "0",
+      "reason": "for 可以遍历列表、字符串、range 等可迭代对象。"
+    },
+    {
+      "id": "J10",
+      "kind": "judgment",
+      "prompt": "变量名 total 和 Total 在 Python 中表示同一个变量。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "1",
+      "reason": "Python 区分大小写，total 与 Total 是不同名称。"
+    },
+    {
+      "id": "J11",
+      "kind": "judgment",
+      "prompt": "表达式 5 / 2 的结果是 2.5。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "0",
+      "reason": "/ 是普通除法；需要整除时使用 //。"
+    },
+    {
+      "id": "J12",
+      "kind": "judgment",
+      "prompt": "空列表的长度 len([]) 为 0。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "0",
+      "reason": "空列表没有元素，长度为 0。"
+    },
+    {
+      "id": "J13",
+      "kind": "judgment",
+      "prompt": "在 Python 中，缩进不一致可能导致程序无法运行。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "0",
+      "reason": "缩进用于确定代码块，错误的缩进可能引发 IndentationError。"
+    },
+    {
+      "id": "J14",
+      "kind": "judgment",
+      "prompt": "input() 会自动把输入的数字字符转换为整数。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "1",
+      "reason": "input() 返回字符串，需要显式调用 int() 转换。"
+    },
+    {
+      "id": "J15",
+      "kind": "judgment",
+      "prompt": "函数可以被重复调用，以减少重复代码。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "0",
+      "reason": "将重复功能封装为函数后，可以多次调用。"
+    },
+    {
+      "id": "J01",
+      "kind": "judgment",
+      "prompt": "range(1, 5) 包含整数 5。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "1",
+      "reason": "range 的结束值不包含在结果中，这里产生 1、2、3、4。"
+    },
+    {
+      "id": "J02",
+      "kind": "judgment",
+      "prompt": "列表的第一个元素下标是 0。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "0",
+      "reason": "Python 列表从下标 0 开始。"
+    },
+    {
+      "id": "J03",
+      "kind": "judgment",
+      "prompt": "在 if 语句中，x = 3 可以代替 x == 3 判断相等。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "1",
+      "reason": "= 用于赋值，相等判断使用 ==。"
+    },
+    {
+      "id": "J04",
+      "kind": "judgment",
+      "prompt": "函数执行 return 后，会结束本次函数调用。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "0",
+      "reason": "return 返回结果并结束当前函数调用。"
+    },
+    {
+      "id": "J05",
+      "kind": "judgment",
+      "prompt": "条件 x >= 60 在 x 等于 60 时成立。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "0",
+      "reason": ">= 表示大于或等于，包含端点 60。"
+    },
+    {
+      "id": "J06",
+      "kind": "judgment",
+      "prompt": "for 循环内使用 continue 会结束整个循环。",
+      "code": "",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "1",
+      "reason": "continue 只结束本次迭代；结束整个循环使用 break。"
+    },
+    {
+      "id": "F07",
+      "kind": "fill",
+      "prompt": "补全代码：找到目标数后结束循环，只填写关键字。",
+      "code": "for x in [2, 4, 6]:\n    if x == 4:\n        ____",
+      "options": [],
+      "answer": [
+        "break"
+      ],
+      "reason": "break 立即结束当前循环。"
+    },
+    {
+      "id": "F08",
+      "kind": "fill",
+      "prompt": "补全代码：将函数结果返回调用处，只填写关键字。",
+      "code": "def square(x):\n    ____ x * x",
+      "options": [],
+      "answer": [
+        "return"
+      ],
+      "reason": "return 把计算结果返回给函数调用处。"
+    },
+    {
+      "id": "F09",
+      "kind": "fill",
+      "prompt": "补全代码：使用内置函数计算列表总和，只填写函数名。",
+      "code": "a = [10, 20, 30]\nprint(____(a))",
+      "options": [],
+      "answer": [
+        "sum"
+      ],
+      "reason": "sum(a) 计算列表中数值的总和。"
+    },
+    {
+      "id": "F10",
+      "kind": "fill",
+      "prompt": "补全代码：成绩达到 60 分就及格，只填写比较运算符。",
+      "code": "if score ____ 60:\n    print(\"及格\")",
+      "options": [],
+      "answer": [
+        ">="
+      ],
+      "reason": "达到 60 分包含 60，所以用 >=。"
+    },
+    {
+      "id": "F11",
+      "kind": "fill",
+      "prompt": "下面表达式的结果是多少？只填写整数。",
+      "code": "8 // 3",
+      "options": [],
+      "answer": [
+        "2"
+      ],
+      "reason": "// 是整除，8 // 3 的结果为 2。"
+    },
+    {
+      "id": "F12",
+      "kind": "fill",
+      "prompt": "补全代码：把字符串转换成浮点数，只填写函数名。",
+      "code": "price = ____(\"3.5\")",
+      "options": [],
+      "answer": [
+        "float"
+      ],
+      "reason": "float() 可以将合法的数值字符串转换成浮点数。"
+    },
+    {
+      "id": "F13",
+      "kind": "fill",
+      "prompt": "下面程序的输出是多少？只填写整数。",
+      "code": "a = [8, 3, 5]\nprint(min(a))",
+      "options": [],
+      "answer": [
+        "3"
+      ],
+      "reason": "min(a) 返回列表中的最小值 3。"
+    },
+    {
+      "id": "F14",
+      "kind": "fill",
+      "prompt": "补全代码：if 条件后面缺少什么符号？只填写一个半角符号。",
+      "code": "if x > 0____\n    print(x)",
+      "options": [],
+      "answer": [
+        ":"
+      ],
+      "reason": "if 条件末尾必须有半角冒号。"
+    },
+    {
+      "id": "F15",
+      "kind": "fill",
+      "prompt": "下面程序的输出是多少？只填写整数。",
+      "code": "count = 0\nfor x in [1, 2, 3, 4]:\n    if x > 2:\n        count += 1\nprint(count)",
+      "options": [],
+      "answer": [
+        "2"
+      ],
+      "reason": "3 和 4 满足 x > 2，因此 count 为 2。"
+    },
+    {
+      "id": "F01",
+      "kind": "fill",
+      "prompt": "补全代码：把 input() 的结果转成整数，只填写函数名。",
+      "code": "n = ____(input())",
+      "options": [],
+      "answer": [
+        "int"
+      ],
+      "reason": "int() 将输入字符串转换为整数。"
+    },
+    {
+      "id": "F02",
+      "kind": "fill",
+      "prompt": "补全代码：循环 5 次，依次取值 0～4，只填写数字。",
+      "code": "for i in range(____):\n    print(i)",
+      "options": [],
+      "answer": [
+        "5"
+      ],
+      "reason": "range(5) 依次产生 0、1、2、3、4。"
+    },
+    {
+      "id": "F03",
+      "kind": "fill",
+      "prompt": "补全代码：输出列表 a 的长度，只填写函数名。",
+      "code": "a = [2, 4, 6]\nprint(____(a))",
+      "options": [],
+      "answer": [
+        "len"
+      ],
+      "reason": "len(a) 返回列表元素的个数。"
+    },
+    {
+      "id": "F04",
+      "kind": "fill",
+      "prompt": "补全代码：定义一个名为 add 的函数，只填写关键字。",
+      "code": "____ add(a, b):\n    return a + b",
+      "options": [],
+      "answer": [
+        "def"
+      ],
+      "reason": "Python 用 def 关键字定义函数。"
+    },
+    {
+      "id": "F05",
+      "kind": "fill",
+      "prompt": "下面程序执行后 s 的值是多少？只填写整数。",
+      "code": "s = 0\nfor i in range(1, 5):\n    s += i",
+      "options": [],
+      "answer": [
+        "10"
+      ],
+      "reason": "1+2+3+4=10。"
+    },
+    {
+      "id": "F06",
+      "kind": "fill",
+      "prompt": "补全代码：向列表 a 的末尾增加一个元素，只填写方法名。",
+      "code": "a = [1, 2]\na.____(3)",
+      "options": [],
+      "answer": [
+        "append"
+      ],
+      "reason": "append() 将一个元素追加到列表末尾。"
+    }
+  ]
+}
